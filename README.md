@@ -11,15 +11,15 @@ and also preserves legacy tRNAscan/EufindtRNA/COVE modes for compatibility.
 | --- | --- |
 | name | `trnascan-se` |
 | command | `taf-trnascan-se` |
-| version | `2.0.12-r1` |
+| version | `2.0.13-r1` |
 | kind | `tool` |
-| container | `ghcr.io/taffish/trnascan-se:2.0.12-r1` |
-| upstream | tRNAscan-SE `v2.0.12` |
-| runtime version | `tRNAscan-SE 2.0.12 (Nov 2022)` from `tRNAscan-SE -h` |
+| container | `ghcr.io/taffish/trnascan-se:2.0.13-r1` |
+| upstream | tRNAscan-SE `v2.0.13` |
+| runtime version | `tRNAscan-SE 2.0.13 (Jul 2026)` from `tRNAscan-SE -h` |
 
 ## What This App Provides
 
-This app builds tRNAscan-SE `2.0.12` from the official GitHub tag tarball,
+This app builds tRNAscan-SE `2.0.13` from the official GitHub tag tarball,
 pinned by SHA256. The image includes:
 
 - `tRNAscan-SE` as the default upstream command;
@@ -33,6 +33,10 @@ pinned by SHA256. The image includes:
   install directory expected by the upstream configuration;
 - runtime utilities used by upstream scripts, including Perl, `hostname`, and
   `ps`.
+
+Upstream `v2.0.13` is a focused maintenance release for GCC 15 compilation in
+legacy modes (`-L`, `-t`, and `-e`). The packaged command surface is otherwise
+the same as the existing 2.0 local command-line distribution.
 
 ## Usage
 
@@ -130,7 +134,7 @@ This is a normal TAFFISH tool app with command mode enabled. The wrapper is
 intentionally thin:
 
 ```taf
-<taf-app:container:ghcr.io/taffish/trnascan-se:2.0.12-r1>
+<taf-app:container:ghcr.io/taffish/trnascan-se:2.0.13-r1>
 tRNAscan-SE ::*ARGV*::
 ```
 
@@ -167,7 +171,7 @@ The app smoke metadata checks:
 
 - `tRNAscan-SE`, high-confidence filters, conversion scripts, legacy helper
   binaries, Infernal commands, Perl, `hostname`, and `ps` exist;
-- `tRNAscan-SE -h` reports `tRNAscan-SE 2.0.12`;
+- `tRNAscan-SE -h` reports `tRNAscan-SE 2.0.13`;
 - Infernal commands report `INFERNAL 1.1.5`;
 - high-confidence filter help text is reachable;
 - the upstream demo FASTA produces result, secondary structure,
@@ -178,8 +182,8 @@ The app smoke metadata checks:
 ## Upstream
 
 - Source: <https://github.com/UCSC-LoweLab/tRNAscan-SE>
-- Website: <http://trna.ucsc.edu/tRNAscan-SE/>
-- Release: <https://github.com/UCSC-LoweLab/tRNAscan-SE/releases/tag/v2.0.12>
+- Website: <https://trna.ucsc.edu/tRNAscan-SE/>
+- Release: <https://github.com/UCSC-LoweLab/tRNAscan-SE/releases/tag/v2.0.13>
 - License: GPL-3.0-or-later, with bundled historical trnascan and COVE license
   notices preserved in the upstream `LICENSE` and `COPYING` files
 - Citation: Chan et al. 2021, "tRNAscan-SE 2.0: improved detection and
